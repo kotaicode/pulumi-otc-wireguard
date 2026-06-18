@@ -1,0 +1,19 @@
+# Sample: OpenStack-Cloud-Definition für OTC (Telekom Cloud)
+#
+# Kopieren nach: ~/.config/openstack/clouds.yaml
+# Zugangsdaten per Umgebungsvariablen (z. B. OS_USERNAME / OS_PASSWORD) — siehe README.
+#
+# Domain-Name und Projekt im OTC unter Identity and Access Management / API Overview.
+
+clouds:
+  otc:
+    auth:
+      auth_url: https://iam.eu-de.otc.t-systems.com/v3
+      # Projekt-UUID (IAM → Projekte → Spalte ID), Format xxxxxxxx-xxxx-… — NICHT OTC000… (Domain/Konto).
+      # Dieselbe UUID wie pulumi-otc-wireguard:wireguardIamRoleAssignmentProjectId und OS_PROJECT_ID.
+      # project_id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      # OTC-Projektname / Region je nach Setup (alternativ zu project_id)
+      project_name: eu-de
+      # Domain-ID aus der OTC-Konsole (nicht mit Domain-Namen verwechseln)
+      domain_name: "OTC00000000001000000000"
+    region_name: eu-de

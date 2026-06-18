@@ -1,0 +1,16 @@
+name: pulumi-otc-wireguard
+description: OTC Nextcloud IaC
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: typescript
+packages:
+  opentelekomcloud:
+    source: terraform-provider
+    version: 1.1.0
+    parameters:
+      - opentelekomcloud/opentelekomcloud

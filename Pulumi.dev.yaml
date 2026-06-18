@@ -1,0 +1,25 @@
+config:
+  # Replace all placeholder values in this file before using this stack.
+  # Optional: prefix for OTC names (SG, ECS, EIP). Default "wireguard"
+  # pulumi-otc-wireguard:resourceNamePrefix: myorg-prod
+  # Optional: EIP bandwidth cap (Mbit/s). Default 50.
+  # pulumi-otc-wireguard:eipBandwidthMbps: "100"
+  pulumi-otc-wireguard:region: eu-de
+  pulumi-otc-wireguard:existingSubnetId: "<CHANGE_THIS_SUBNET_ID>"
+  # Optional: service subnet in same VPC — FORWARD/NAT + client AllowedIPs use this CIDR only
+  pulumi-otc-wireguard:serviceSubnetId: "<CHANGE_THIS_SERVICE_SUBNET_ID>"
+  # Optional: must match the VPC of existingSubnetId
+  # pulumi-otc-wireguard:existingVpcId: "<your-vpc-id>"
+  # Optional: WireGuard tunnel range; omit to use OTC subnet CIDR
+  # pulumi-otc-wireguard:wireguardClientSubnet: 10.66.0.0/24
+  # pulumi-otc-wireguard:wireguardServerAddress: 10.66.0.1/24
+  pulumi-otc-wireguard:wireguardPoolStart: "2"
+  pulumi-otc-wireguard:wireguardPoolEnd: "254"
+  # pulumi-otc-wireguard:wireguardConfigBucketName: "<optional-obs-bucket-name>"
+  # Agency name = ECS metadata (IAM: agency delegates to ECS cloud service; OBS via role wireguard_obs_sync / wireguardAgencyManualPolicyDocument on user group)
+  pulumi-otc-wireguard:wireguardAgencyName: <CHANGE_THIS_AGENCY_NAME>
+  # Peers: prefer quoted publicKey (base64)
+  pulumi-otc-wireguard:wireguardPeers:
+    <CHANGE_THIS_PEER_NAME>:
+      publicKey: "<CHANGE_THIS_PUBLIC_KEY>"
+      ip: "<CHANGE_THIS_PEER_IP>"

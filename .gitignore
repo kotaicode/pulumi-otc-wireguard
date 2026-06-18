@@ -1,0 +1,6 @@
+/bin/
+/node_modules/
+sdks
+wireguard-client-keys/
+wireguard-client-configs/
+setup.sh

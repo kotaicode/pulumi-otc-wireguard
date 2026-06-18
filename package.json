@@ -1,0 +1,23 @@
+{
+    "name": "pulumi-otc-wireguard",
+    "main": "index.ts",
+    "scripts": {
+        "test": "node --test test",
+        "wg:add-peer": "node scripts/add-wireguard-peer.mjs",
+        "wg:list-peers": "node scripts/list-wireguard-peers.mjs",
+        "wg:remove-peer": "node scripts/remove-wireguard-peer.mjs",
+        "wg:gen-client-config": "node scripts/generate-wireguard-client-config.mjs",
+        "wg:print-client-config": "node scripts/print-wireguard-client-from-stack.mjs",
+        "wg:export-client-configs": "node scripts/export-wireguard-clients.mjs",
+        "wg:show-client-template": "pulumi stack output wireguardClientConfigTemplate",
+        "wg:show-snippet": "node scripts/show-wireguard-snippet.mjs"
+    },
+    "devDependencies": {
+        "@types/node": "^18",
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "@pulumi/opentelekomcloud": "file:sdks/opentelekomcloud",
+        "@pulumi/pulumi": "^3.113.0"
+    }
+}
